@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>План практики | Web-технологии</title>
+  <meta name="description" content="Интерактивный сайт по плану практики: CSS3, JavaScript, API, SQL, back-end, CMS и безопасность.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Вернуться к началу">
+      <span class="brand-mark">WP</span>
+      <span>Web Practice</span>
+    </a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#modules">План</a>
+      <a href="#api">API</a>
+      <a href="#sql">SQL</a>
+      <a href="#security">Безопасность</a>
+      <a href="#cms">CMS</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-band">
+      <div class="hero-copy">
+        <p class="eyebrow">План-график практики</p>
+        <h1>Web-технологии: CSS3, JavaScript, API, SQL и безопасность</h1>
+        <p class="lead">
+          Сайт объединяет темы практики в один рабочий учебный проект: от техники безопасности
+          и CSS3 до back-end, баз данных, CMS-доступов и модулей защиты.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#modules">Открыть модули</a>
+          <button class="button secondary" type="button" data-scroll="#api">Проверить JSON</button>
+        </div>
+        <div class="hero-metrics" aria-label="Сводка по плану практики">
+          <div class="metric">
+            <strong data-stat="total">12</strong>
+            <span>тем плана</span>
+          </div>
+          <div class="metric">
+            <strong data-stat="progress">0%</strong>
+            <span>готовность</span>
+          </div>
+          <div class="metric">
+            <strong data-stat="security">0%</strong>
+            <span>защита</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <img src="assets/hero-dashboard.png" alt="Визуализация рабочего веб-дашборда с карточками, графиком и кодом">
+      </figure>
+    </section>
+
+    <section class="overview section-wrap" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <p class="eyebrow">Логика проекта</p>
+        <h2 id="overview-title">Как план превращается в сайт</h2>
+      </div>
+      <div class="overview-grid">
+        <article class="info-card accent-teal">
+          <span class="card-index">01</span>
+          <h3>Front-end</h3>
+          <p>CSS3, адаптивная сетка, UI-компоненты, Bootstrap-подход, React/Vue как расширение интерфейса.</p>
+        </article>
+        <article class="info-card accent-coral">
+          <span class="card-index">02</span>
+          <h3>Back-end</h3>
+          <p>Локальный сервер, пример на Java/Spring Boot, обмен данными через fetch и JSON.</p>
+        </article>
+        <article class="info-card accent-amber">
+          <span class="card-index">03</span>
+          <h3>База данных</h3>
+          <p>SQL-запросы, таблицы, выборка, добавление и обновление данных внутри web-приложения.</p>
+        </article>
+        <article class="info-card accent-indigo">
+          <span class="card-index">04</span>
+          <h3>Безопасность</h3>
+          <p>Информационная безопасность, плагины защиты, роли CMS и управление доступом.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="modules" aria-labelledby="modules-title">
+      <div class="section-heading split">
+        <div>
+          <p class="eyebrow">Учебные модули</p>
+          <h2 id="modules-title">План-график практики</h2>
+        </div>
+        <label class="search-box">
+          <span>Поиск</span>
+          <input id="moduleSearch" type="search" placeholder="CSS, SQL, CMS..." autocomplete="off">
+        </label>
+      </div>
+
+      <div class="filter-row" aria-label="Фильтр модулей">
+        <button class="filter-button is-active" type="button" data-filter="all">Все</button>
+        <button class="filter-button" type="button" data-filter="frontend">Front-end</button>
+        <button class="filter-button" type="button" data-filter="backend">Back-end</button>
+        <button class="filter-button" type="button" data-filter="database">SQL</button>
+        <button class="filter-button" type="button" data-filter="security">Безопасность</button>
+        <button class="filter-button" type="button" data-filter="cms">CMS</button>
+      </div>
+
+      <div class="module-grid" id="moduleGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="lab-band" id="api" aria-labelledby="api-title">
+      <div class="section-wrap lab-layout">
+        <div class="lab-copy">
+          <p class="eyebrow">Front-end + Back-end</p>
+          <h2 id="api-title">API-запросы: fetch и JSON</h2>
+          <p>
+            Нажмите кнопку, чтобы JavaScript сделал реальный fetch-запрос к локально созданному JSON-ответу.
+            Так демонстрируется обмен данными между front-end и серверной частью без внешних зависимостей.
+          </p>
+          <p class="code-caption">Пример REST-контроллера на Java</p>
+          <div class="snippet" aria-label="Пример REST-контроллера на Java">
+<pre><code>@GetMapping("/api/modules")
+public List&lt;PracticeModule&gt; modules() {
+    return moduleRepository.findAll();
+}</code></pre>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <div class="tool-header">
+            <div>
+              <p class="eyebrow">Демо</p>
+              <h3>JSON-ответ</h3>
+            </div>
+            <button class="button primary compact" id="loadApi" type="button">Загрузить JSON</button>
+          </div>
+          <div class="api-status" id="apiStatus">Ожидание запроса</div>
+          <div class="data-table" id="apiResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap two-column" id="sql" aria-labelledby="sql-title">
+      <div class="section-heading">
+        <p class="eyebrow">База данных</p>
+        <h2 id="sql-title">Составление и выполнение SQL-запросов</h2>
+      </div>
+      <div class="sql-console">
+        <div class="console-top">
+          <label>
+            <span>Запрос</span>
+            <select id="sqlSelect">
+              <option value="select">SELECT: список модулей</option>
+              <option value="insert">INSERT: добавить задачу</option>
+              <option value="update">UPDATE: отметить готовность</option>
+            </select>
+          </label>
+        </div>
+        <p class="code-caption">Пример выбранного SQL-запроса</p>
+        <pre class="code-block"><code id="sqlCode"></code></pre>
+        <div class="data-table" id="sqlResult"></div>
+      </div>
+
+      <aside class="server-card" aria-label="Настройка локального сервера">
+        <h3>Среда back-end-разработки</h3>
+        <ol class="steps">
+          <li>Установить JDK и IDE для Java back-end.</li>
+          <li>Запустить локальный сервер на <code>localhost:8080</code>.</li>
+          <li>Подключить REST endpoint <code>/api/modules</code>.</li>
+          <li>Проверить JSON через браузер и fetch.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="security-band" id="security" aria-labelledby="security-title">
+      <div class="section-wrap security-layout">
+        <div>
+          <p class="eyebrow">Информационная безопасность</p>
+          <h2 id="security-title">Чек-лист безопасности</h2>
+          <p>
+            Отмечайте меры защиты. Счетчик показывает, насколько сайт готов к базовой защите:
+            доступы, HTTPS, резервные копии, валидация, обновления и аудит.
+          </p>
+          <div class="score-box">
+            <span id="securityScore">0%</span>
+            <div class="score-track" aria-hidden="true">
+              <span id="securityBar"></span>
+            </div>
+          </div>
+        </div>
+        <div class="checklist" id="securityChecklist">
+          <label><input type="checkbox" data-risk="HTTPS и безопасные cookie"> HTTPS и безопасные cookie</label>
+          <label><input type="checkbox" data-risk="Доступ по ролям"> Доступ по ролям</label>
+          <label><input type="checkbox" data-risk="Защита от SQL injection"> Защита от SQL injection</label>
+          <label><input type="checkbox" data-risk="Обновление плагинов"> Обновление плагинов</label>
+          <label><input type="checkbox" data-risk="Резервные копии и журналы"> Резервные копии и журналы</label>
+          <label><input type="checkbox" data-risk="Валидация форм"> Валидация форм</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="cms" aria-labelledby="cms-title">
+      <div class="section-heading split">
+        <div>
+          <p class="eyebrow">CMS и модули</p>
+          <h2 id="cms-title">Плагины, политика доступа и автоматизация</h2>
+        </div>
+        <button class="button secondary" id="downloadReport" type="button">Скачать отчет</button>
+      </div>
+
+      <div class="cms-grid">
+        <article class="access-panel">
+          <h3>Роли CMS</h3>
+          <div class="matrix" role="table" aria-label="Матрица доступа CMS">
+            <div role="row" class="matrix-head">
+              <span role="columnheader">Роль</span>
+              <span role="columnheader">Контент</span>
+              <span role="columnheader">Плагины</span>
+              <span role="columnheader">Пользователи</span>
+            </div>
+            <div role="row">
+              <span role="cell">Администратор</span>
+              <span role="cell">Полный доступ</span>
+              <span role="cell">Полный доступ</span>
+              <span role="cell">Полный доступ</span>
+            </div>
+            <div role="row">
+              <span role="cell">Редактор</span>
+              <span role="cell">Редактирование</span>
+              <span role="cell">Просмотр</span>
+              <span role="cell">Нет</span>
+            </div>
+            <div role="row">
+              <span role="cell">Гость</span>
+              <span role="cell">Чтение</span>
+              <span role="cell">Нет</span>
+              <span role="cell">Нет</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="automation-panel">
+          <h3>Автоматизированный сбор данных</h3>
+          <p>JavaScript собирает отмеченные модули, оценку безопасности и дату проверки в JSON-отчет.</p>
+          <p class="code-caption">Предпросмотр JSON-отчета</p>
+          <div class="report-preview" id="reportPreview" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Сайт для учебной практики: CSS3, JavaScript, Java back-end, SQL, CMS и информационная безопасность.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
